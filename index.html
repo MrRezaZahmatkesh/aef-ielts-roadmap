@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEF → IELTS Academic Roadmap</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-title-row">
+          <h1>English Learning Roadmap</h1>
+          <span id="cefr-badge" class="badge badge-cefr">CEFR A1</span>
+        </div>
+        <p class="subtitle">American English File (Starter → Advanced) to IELTS Academic</p>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-export-md" class="btn btn-secondary" title="Export Obsidian-compatible Markdown summary">
+          Export MD
+        </button>
+        <button id="btn-export-json" class="btn btn-secondary" title="Backup progress as JSON">
+          Export JSON
+        </button>
+        <label class="btn btn-secondary file-upload-btn" title="Restore progress from JSON">
+          Import JSON
+          <input type="file" id="input-import-json" accept=".json" hidden />
+        </label>
+        <button id="btn-theme-toggle" class="btn btn-icon" aria-label="Toggle Dark Mode" title="Toggle Light/Dark Mode">
+          ◐
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Dashboard -->
+    <section class="kpi-grid" aria-label="Progress Analytics">
+      <div class="kpi-card">
+        <span class="kpi-label">Overall Progress</span>
+        <div class="kpi-value-row">
+          <strong id="kpi-percent" class="kpi-value">0%</strong>
+          <span id="kpi-fraction" class="kpi-sub">0 / 0 lessons</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="kpi-progress-fill" class="progress-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <span class="kpi-label">Remaining</span>
+        <strong id="kpi-remaining" class="kpi-value">0</strong>
+        <span id="kpi-flagged-count" class="kpi-sub">0 flagged for review</span>
+      </div>
+
+      <div class="kpi-card">
+        <span class="kpi-label">Daily Streak</span>
+        <strong id="kpi-streak" class="kpi-value">0 days</strong>
+        <span id="kpi-today-count" class="kpi-sub">0 completed today</span>
+      </div>
+
+      <div class="kpi-card">
+        <span class="kpi-label">Est. Completion</span>
+        <strong id="kpi-eta" class="kpi-value">—</strong>
+        <span id="kpi-pace" class="kpi-sub">Pace: 0.0 lessons/wk</span>
+      </div>
+    </section>
+
+    <!-- Today's Next Lesson Focus Card -->
+    <section id="next-up-card" class="next-up-card" aria-label="Next Lesson Focus">
+      <div class="next-up-info">
+        <span class="eyebrow">Today's Next Lesson</span>
+        <h2 id="next-up-title">Loading curriculum...</h2>
+        <p id="next-up-meta" class="next-up-meta"></p>
+      </div>
+      <div class="next-up-actions">
+        <button id="btn-jump-next" class="btn btn-secondary">Jump to Unit</button>
+        <button id="btn-complete-next" class="btn btn-primary">Mark Complete</button>
+      </div>
+    </section>
+
+    <!-- Visual Journey Roadmap -->
+    <section class="section-block" aria-label="Visual Journey Roadmap">
+      <div class="section-header">
+        <h2>Journey Milestones</h2>
+        <span class="section-hint">Select a stage to inspect its syllabus</span>
+      </div>
+      <div id="roadmap-track" class="roadmap-track"></div>
+    </section>
+
+    <!-- Activity Heatmap -->
+    <section class="section-block" aria-label="Study Activity Heatmap">
+      <div class="section-header">
+        <h2>Study Consistency (Last 12 Months)</h2>
+        <div class="heatmap-legend">
+          <span>Less</span>
+          <span class="hm-cell level-0"></span>
+          <span class="hm-cell level-1"></span>
+          <span class="hm-cell level-2"></span>
+          <span class="hm-cell level-3"></span>
+          <span class="hm-cell level-4"></span>
+          <span>More</span>
+        </div>
+      </div>
+      <div class="heatmap-wrapper">
+        <div id="heatmap-grid" class="heatmap-grid"></div>
+      </div>
+      <div id="heatmap-status" class="heatmap-status">Hover over a day to view completed lessons.</div>
+    </section>
+
+    <!-- Curriculum Workspace -->
+    <section class="section-block workspace" aria-label="Curriculum Workspace">
+      <div class="workspace-header">
+        <div>
+          <div class="workspace-title-row">
+            <h2 id="active-book-title">Starter</h2>
+            <span id="active-book-cefr" class="badge">CEFR A1</span>
+          </div>
+          <p id="active-book-desc" class="subtitle"></p>
+        </div>
+
+        <div class="workspace-controls">
+          <div class="filter-tabs" role="tablist">
+            <button class="filter-tab active" data-filter="all">All</button>
+            <button class="filter-tab" data-filter="remaining">Remaining</button>
+            <button class="filter-tab" data-filter="completed">Completed</button>
+            <button class="filter-tab" data-filter="flagged">Flagged</button>
+          </div>
+          <input type="search" id="search-input" class="search-input" placeholder="Search lessons or notes..." />
+          <button id="btn-expand-all" class="btn btn-ghost">Expand All</button>
+          <button id="btn-collapse-all" class="btn btn-ghost">Collapse All</button>
+        </div>
+      </div>
+
+      <div id="units-container" class="units-container"></div>
+    </section>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="curriculum.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
